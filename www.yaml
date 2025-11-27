@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: www-y
+  labels:
+    app: www
+spec:
+  containers:
+  - name: www-y
+    image: nginx
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: www-y
+spec:
+  selector:
+    app: www
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 80
